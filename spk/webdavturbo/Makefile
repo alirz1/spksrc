@@ -1,5 +1,5 @@
 SPK_NAME = webdavturbo
-SPK_VERS = 0.2.5
+SPK_VERS = 0.2.6
 SPK_REV = 1
 SPK_ICON = src/webdavturbo.png
 
@@ -12,7 +12,7 @@ UNSUPPORTED_ARCHS = $(32bit_ARCHS)
 MAINTAINER = alirz1
 DISPLAY_NAME = WebDAV Turbo
 DESCRIPTION = WebDAV Turbo is a fast WebDAV server for your Synology NAS. Open, sync and back up your shared folders from phones, computers and apps over WebDAV, with sign-in using your DSM accounts. Whole folder trees load in one request, so large folders open quickly. Works with ownCloud/Nextcloud-style sync apps and rclone. You choose who can read or write each folder, and you can set speed limits and keep a transfer log. Settings are in the WebDAV Turbo app in the DSM main menu.
-CHANGELOG = "Initial release of WebDAV Turbo 0.2.5: fast WebDAV server for DSM with whole-tree listings, ownCloud-compatible sync extras, DSM account login, per-share access lists and a DSM settings app."
+CHANGELOG = "Fix a crash (fatal error: concurrent map iteration and map write) during many parallel uploads."
 HOMEPAGE = https://github.com/alirz1/davstation
 HELPURL = https://github.com/alirz1/davstation/issues
 LICENSE = MIT
