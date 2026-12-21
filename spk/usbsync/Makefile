@@ -1,5 +1,5 @@
 SPK_NAME = usbsync
-SPK_VERS = 1.9.10
+SPK_VERS = 1.9.11
 SPK_REV = 1
 SPK_ICON = src/usbsync.png
 
