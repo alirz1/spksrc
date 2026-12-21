@@ -258,6 +258,9 @@ endif
 ifneq ($(strip $(INSTUNINST_RESTART_SERVICES)),)
 	@echo instuninst_restart_services=\"$(INSTUNINST_RESTART_SERVICES)\" >> $@
 endif
+ifneq ($(strip $(STARTSTOP_RESTART_SERVICES)),)
+	@echo startstop_restart_services=\"$(STARTSTOP_RESTART_SERVICES)\" >> $@
+endif
 ifneq ($(strip $(INSTALL_REPLACE_PACKAGES)),)
 	@echo install_replace_packages=\"$(INSTALL_REPLACE_PACKAGES)\" >> $@
 endif

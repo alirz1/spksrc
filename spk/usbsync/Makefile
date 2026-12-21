@@ -26,6 +26,8 @@ SERVICE_SETUP = src/service-setup.sh
 
 # web-config updates nginx config during install/uninstall but does not reload nginx
 INSTUNINST_RESTART_SERVICES = nginx.service
+# the /usbsync/ location is added to nginx when the package starts (and removed when it stops), not on install
+STARTSTOP_RESTART_SERVICES = nginx.service
 
 DSM_UI_DIR = app
 DSM_UI_CONFIG = src/app/config
