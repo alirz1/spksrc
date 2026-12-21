@@ -26,17 +26,30 @@ a.btn{display:inline-block;margin:6px 0;padding:8px 14px;border-radius:6px;backg
 </main>
 <script>
 // Only in DSM 7.2+ packages: DSM serves USB Sync at /usbsync/ through its own nginx (web-config). Check it answers
-// (only USB Sync answers api/me with JSON) and say why not otherwise, instead of DSM's bare 404/502 page.
+// (only USB Sync answers api/me with JSON; its own errors are JSON too, so a non-JSON answer is DSM's) and say why not
+// otherwise, instead of DSM's bare 404/502 page. DSM can need a while to load the web server configuration after an
+// install or upgrade, so keep trying for a while before giving up.
 (function () {
+    var tries = 0, maxTries = 20;
     function help(msg) {
         document.getElementById("wait").hidden = true;
         document.getElementById("help").hidden = false;
         document.getElementById("code").textContent = msg;
     }
-    fetch("/usbsync/api/me", {credentials: "same-origin", cache: "no-store"}).then(function (r) {
-        if ((r.headers.get("content-type") || "").indexOf("json") >= 0) { location.replace("/usbsync/"); }
-        else { help("/usbsync/ answered HTTP " + r.status + "."); }
-    }).catch(function () { help("/usbsync/ did not answer."); });
+    function failed(msg) {
+        if (++tries < maxTries) { setTimeout(check, 3000); } else { help(msg); }
+    }
+    function check() {
+        fetch("/usbsync/api/me", {credentials: "same-origin", cache: "no-store"}).then(function (r) {
+            if ((r.headers.get("content-type") || "").indexOf("json") >= 0) { location.replace("/usbsync/"); return; }
+            var why = "/usbsync/ answered HTTP " + r.status + ".";
+            if (r.status === 404) { why += " DSM's web server has no /usbsync/ entry yet: restart the package, or restart DSM's web server (sudo synosystemctl restart nginx)."; }
+            else if (r.status === 403) { why += " DSM refused access: check Control Panel > Login Portal > Applications > USB Sync (Access Control Profile)."; }
+            else if (r.status === 502 || r.status === 504) { why += " DSM's web server cannot reach USB Sync: check that the package is running."; }
+            failed(why);
+        }).catch(function () { failed("/usbsync/ did not answer."); });
+    }
+    check();
 })();
 </script>
 </body>
